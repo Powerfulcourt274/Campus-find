@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="CampusFind logo">
+  <defs>
+    <linearGradient id="bg" x1="72" y1="48" x2="438" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#245b83"/>
+      <stop offset="1" stop-color="#142f49"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="151" y1="110" x2="348" y2="342" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c8e2f5"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="118" fill="url(#bg)"/>
+  <circle cx="221" cy="216" r="130" fill="none" stroke="url(#glass)" stroke-width="29"/>
+  <path d="M315 312 418 415" fill="none" stroke="#ffffff" stroke-width="38" stroke-linecap="round"/>
+  <path d="M221 147c-43 0-78 34-78 77 0 58 78 119 78 119s78-61 78-119c0-43-35-77-78-77Z" fill="#9ad8cb" stroke="#e7fff9" stroke-width="9" stroke-linejoin="round"/>
+  <circle cx="221" cy="224" r="25" fill="#173d5d"/>
+  <circle cx="366" cy="133" r="18" fill="#f0b36a"/>
+</svg>

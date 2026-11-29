@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusFind is a campus lost-and-found board. Report misplaced belongings, browse found items, and reconnect with their owners.">
+  <meta name="theme-color" content="#18384e">
+  <title>CampusFind | Campus Lost &amp; Found</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap container">
+      <a class="brand" href="#home" aria-label="CampusFind home">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/campusfind-mark.svg" alt="" width="43" height="43"></span>
+        <span class="brand-copy"><strong>Campus<span>Find</span></strong><small>CAMPUS LOST &amp; FOUND</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#browse">Browse items</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <a class="nav-link" href="#about">About</a>
+        <button class="nav-auth" id="authActionBtn" type="button">Sign in / Sign up</button>
+        <button class="nav-cta" id="navReportBtn">Report an item <span>↗</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow light"><span class="status-dot"></span> A campus community initiative</div>
+          <h1>Lost something?<br><em>Let's find it.</em></h1>
+          <p class="hero-intro">A misplaced belonging shouldn't stay missing. Share a report, check what has been found, and help a fellow student get their things back.</p>
+          <div class="hero-actions">
+            <button class="button button-light" data-report="Lost"><span class="button-icon">＋</span> Report lost item</button>
+            <button class="button button-outline" data-report="Found"><span class="button-icon">◇</span> I found something</button>
+          </div>
+          <div class="hero-trust"><span><b>✓</b> Built for campus</span><span><b>♡</b> Powered by community</span></div>
+        </div>
+        <figure class="hero-art hero-photo">
+          <img src="https://sterlingandwilson.com/images/project/mobile/mep/bennett_university_slider2.jpg" alt="Bennett University campus courtyard in Greater Noida" fetchpriority="high">
+          <figcaption>
+            <span class="photo-kicker">BENNETT UNIVERSITY · GREATER NOIDA</span>
+            <strong>One campus. A community that looks out for each other.</strong>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="hero-bottom container"><span>BENNETT UNIVERSITY · GREATER NOIDA</span><span>LOOK OUT FOR EACH OTHER <b>✳</b></span></div>
+    </section>
+
+    <section class="search-section container" aria-label="Search campus listings">
+      <div class="search-panel">
+        <div class="search-symbol"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 5 5"></path></svg></div>
+        <div class="search-field"><label for="heroSearch">Find a belonging</label><input id="heroSearch" type="search" placeholder="Try “black wallet” or “library”"></div>
+        <button class="button button-primary" id="heroSearchBtn">Search listings <span>→</span></button>
+      </div>
+      <div class="search-hint"><span>Popular searches</span><button class="quick-search" data-query="wallet">Wallet</button><button class="quick-search" data-query="ID card">ID card</button><button class="quick-search" data-query="earbuds">Earbuds</button><button class="quick-search" data-query="library">Library</button></div>
+    </section>
+
+    <section class="categories-section section-space container" id="categories">
+      <div class="section-heading heading-row">
+        <div><span class="eyebrow">START EXPLORING</span><h2>What are you looking for?</h2><p>Jump into a category to narrow down the search.</p></div>
+        <a class="text-link" href="#browse">Explore all items <span>→</span></a>
+      </div>
+      <div class="category-grid">
+        <button class="category-card" data-category="Electronics"><span class="category-icon icon-blue">▣</span><span class="category-name">Electronics</span><small>Phones, chargers, earbuds</small><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-category="Personal Belongings"><span class="category-icon icon-violet">◈</span><span class="category-name">Personal belongings</span><small>Wallets, keys, watches</small><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-category="Academic Items"><span class="category-icon icon-orange">▤</span><span class="category-name">Academic items</span><small>Books, notes, stationery</small><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-category="University Property"><span class="category-icon icon-green">▣</span><span class="category-name">University property</span><small>ID cards, access cards</small><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-category="Other Items"><span class="category-icon icon-pink">✳</span><span class="category-name">Other items</span><small>Bottles, bags, umbrellas</small><span class="category-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="browse-section section-space" id="browse">
+      <div class="container">
+        <div class="section-heading heading-row browse-heading">
+          <div><span class="eyebrow">THE CAMPUS BOARD</span><h2>Recently reported</h2><p>Every listing is a chance to reunite someone with something important.</p></div>
+          <div class="board-count"><strong id="itemCount">0</strong><span>listings on this board</span></div>
+        </div>
+        <div class="browse-toolbar">
+          <div class="browse-search"><span>⌕</span><input type="search" id="browseSearch" placeholder="Search by item, place or keyword" aria-label="Search listings"><button id="clearSearch" aria-label="Clear search">×</button></div>
+          <div class="filter-group"><label for="statusFilter">Show</label><select id="statusFilter"><option value="All">All reports</option><option value="Lost">Lost items</option><option value="Found">Found items</option></select></div>
+          <div class="filter-group"><label for="sortFilter">Sort</label><select id="sortFilter"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+        </div>
+        <div class="filter-chips" id="categoryFilters">
+          <button class="filter-chip selected" data-filter="All">All categories</button>
+          <button class="filter-chip" data-filter="Electronics">Electronics</button>
+          <button class="filter-chip" data-filter="Personal Belongings">Personal</button>
+          <button class="filter-chip" data-filter="Academic Items">Academic</button>
+          <button class="filter-chip" data-filter="University Property">University property</button>
+          <button class="filter-chip" data-filter="Other Items">Other</button>
+        </div>
+        <div class="items-grid" id="itemsGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No matching listings</h3><p>Try a different keyword or remove one of the filters.</p><button class="button button-soft" id="resetFilters">Clear all filters</button></div>
+        <p class="demo-note" id="dataModeNote"><span>i</span> Sample listings are included. Connect Supabase to share real reports across devices.</p>
+      </div>
+    </section>
+
+    <section class="steps-section section-space container" id="how-it-works">
+      <div class="section-heading centered"><span class="eyebrow">THREE SIMPLE STEPS</span><h2>Make the next find happen.</h2><p>No complicated process. Just a campus looking out for its own.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon step-blue">＋</div><h3>Report it</h3><p>Tell the campus what you lost or found. Add a few details and a photo to help people recognise it.</p><span class="step-line"></span></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-icon step-purple">⌕</div><h3>Search & discover</h3><p>Browse the listings, explore categories and look for a description that matches your item.</p><span class="step-line"></span></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon step-green">♡</div><h3>Reconnect</h3><p>Use the report details to contact the person and arrange a safe return on campus.</p><span class="step-line"></span></article>
+      </div>
+    </section>
+
+    <section class="data-transparency-section section-space container" id="data-use">
+      <div class="section-heading centered">
+        <span class="eyebrow">CLEAR BY DESIGN</span>
+        <h2>Your information, explained.</h2>
+        <p>CampusFind only asks for the details needed to run a lost-and-found board.</p>
+      </div>
+      <div class="data-transparency-grid">
+        <article class="data-transparency-card"><span class="data-icon">01</span><h3>Basic account identity</h3><p>When you use Google sign-in, CampusFind receives basic profile information such as your name and email address to identify your account. It does not read your Gmail inbox.</p></article>
+        <article class="data-transparency-card"><span class="data-icon">02</span><h3>Public item listings</h3><p>Item names, descriptions, categories, campus locations, dates and listing photos are displayed on the community board so people can identify belongings.</p></article>
+        <article class="data-transparency-card"><span class="data-icon">03</span><h3>Contact details</h3><p>Reporter email addresses and optional phone numbers are stored separately from public listing details and are shown only to signed-in Gmail users.</p></article>
+      </div>
+      <p class="data-policy-link">Item listings and photographs are visible on the board. Reporter contact details are stored separately and shown only to signed-in Gmail users. Photos selected for recognition are sent to Gemini through a protected Supabase function.</p>
+    </section>
+
+    <section class="community-band container">
+      <div class="community-mark">✳</div><div><span class="eyebrow light">A SMALL ACT MAKES A BIG DIFFERENCE</span><h2>Found something that isn't yours?</h2><p>Take a moment to report it. Someone on campus might be looking for it right now.</p></div><button class="button button-light" data-report="Found">Report a found item <span>→</span></button>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="about">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand brand-footer" href="index.html#home"><span class="brand-mark"><img src="assets/campusfind-mark.svg" alt="" width="43" height="43"></span><span class="brand-copy"><strong>Campus<span>Find</span></strong><small>CAMPUS LOST &amp; FOUND</small></span></a><p>A practical place to report misplaced belongings, browse campus listings and help return items to the people who own them.</p></div>
+      <div class="footer-links"><strong>Explore</strong><a href="index.html#browse">Browse listings</a><a href="index.html#categories">Categories</a><a href="index.html#how-it-works">How it works</a></div>
+      <div class="footer-links"><strong>Project</strong><a href="index.html#data-use">How data is used</a><a href="index.html#how-it-works">How it works</a></div>
+      <div class="footer-links"><strong>Get involved</strong><button data-report="Lost">Report a lost item</button><button data-report="Found">Report a found item</button><a href="index.html#home">Back to top ↑</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 CampusFind · Student project initiative</span><span>Not an official university office or emergency service.</span></div>
+  </footer>
+
+  <!-- Report form modal -->
+  <div class="modal-layer" id="reportModal" hidden>
+    <section class="modal-card report-modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+      <div class="modal-header" id="reportModalHeader"><div><span class="modal-kicker">CAMPUS REPORT</span><h2 id="reportTitle">Report an item</h2><p id="reportSubtitle">A few details will help someone recognise it.</p></div><button class="modal-close" data-close="reportModal" aria-label="Close">×</button></div>
+      <form id="reportForm" class="report-form">
+        <input type="hidden" id="reportType" name="type" value="Lost">
+        <div class="form-section-title"><span>01</span><div><strong>Item information</strong><small>Tell us what the belonging looks like.</small></div></div>
+        <div class="form-grid">
+          <label class="form-field full"><span>Item name <b>*</b></span><input name="itemName" id="itemName" type="text" maxlength="70" placeholder="e.g. Black wireless earbuds" required></label>
+          <label class="form-field"><span>Category <b>*</b></span><select name="category" id="reportCategory" required><option value="">Choose a category</option><option>Electronics</option><option>Personal Belongings</option><option>Academic Items</option><option>University Property</option><option>Other Items</option></select></label>
+          <label class="form-field"><span id="placeLabel">Where was it lost? <b>*</b></span><input name="location" id="itemLocation" type="text" maxlength="90" placeholder="e.g. Central Library" required></label>
+          <label class="form-field"><span id="dateLabel">Date lost <b>*</b></span><input name="date" id="itemDate" type="date" required></label>
+          <label class="form-field full"><span>Description <b>*</b></span><textarea name="description" id="itemDescription" rows="3" maxlength="450" placeholder="Colour, brand, distinctive marks or other useful details..." required></textarea></label>
+        </div>
+        <div class="form-section-title section-gap"><span>02</span><div><strong>Add a photograph</strong><small>A clear photo can make identification easier.</small></div></div>
+        <label class="upload-box" for="itemPhoto"><span class="upload-symbol">↑</span><strong id="uploadTitle">Choose an item photo</strong><small>JPG, PNG or WEBP · Up to 5 MB · AI will suggest details</small><input id="itemPhoto" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <div class="photo-preview-wrap" id="photoPreviewWrap" hidden><img id="photoPreview" alt="Selected item preview"><button type="button" id="removePhoto">Remove photo ×</button></div>
+        <section class="ai-review-panel" id="aiReviewPanel" hidden aria-live="polite">
+          <div class="ai-review-heading">
+            <span class="ai-review-icon" aria-hidden="true">✦</span>
+            <div class="ai-review-title"><strong>Photo recognition</strong><small id="aiStatusText">CampusFind is checking the photograph.</small></div>
+            <span class="ai-review-pill" id="aiStatusPill">Gemini AI</span>
+          </div>
+          <div class="ai-review-content" id="aiReviewContent" hidden>
+            <div class="ai-suggestion-grid">
+              <div><small>Suggested item</small><strong id="aiSuggestedName">—</strong></div>
+              <div><small>Suggested category</small><strong id="aiSuggestedCategory">Choose manually</strong></div>
+            </div>
+            <p class="ai-suggestion-description" id="aiSuggestedDescription"></p>
+            <div class="ai-confidence-row"><span id="aiConfidenceLabel">Evidence score</span><strong id="aiConfidenceValue">—</strong></div>
+            <div class="ai-confidence-track"><span id="aiConfidenceBar"></span></div>
+            <p class="ai-reasoning" id="aiReasoning"></p>
+            <button class="ai-apply-button" id="applyAiSuggestion" type="button">Use these suggestions</button>
+            <label class="ai-confirm-row" id="aiConfirmWrap" hidden><input id="aiConfirmCheck" type="checkbox"><span>I reviewed the AI suggestions and confirm or corrected the details before submitting.</span></label>
+          </div>
+          <div class="ai-review-footer"><span>AI suggestions can be wrong. Check the item name and category yourself.</span><button type="button" id="aiAnalyzeAgain" hidden>Analyse again</button></div>
+        </section>
+        <div class="form-section-title section-gap"><span>03</span><div><strong>Your contact details</strong><small>So the other person can reach you.</small></div></div>
+        <div class="form-grid">
+          <label class="form-field"><span>Full name <b>*</b></span><input name="studentName" id="studentName" type="text" maxlength="70" placeholder="Your name" required></label>
+          <label class="form-field"><span>Gmail address <b>*</b></span><input name="email" id="studentEmail" type="email" placeholder="you@gmail.com" required></label>
+          <label class="form-field full"><span>Phone number <small>(optional)</small></span><input name="phone" id="studentPhone" type="tel" maxlength="18" placeholder="Your contact number"></label>
+        </div>
+        <p class="privacy-note"><span>ⓘ</span> Item details and photos are public. Reporter contact details are stored separately and shown only to signed-in users. When you use photo recognition, the resized photo is sent to Gemini through a protected Supabase function.</p>
+        <div class="form-actions"><button type="button" class="button button-plain" data-close="reportModal">Cancel</button><button type="submit" class="button button-primary" id="submitReport">Submit report <span>→</span></button></div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Sign in / Sign up modal -->
+  <div class="modal-layer" id="authModal" hidden>
+    <section class="modal-card auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="auth-header">
+        <div class="auth-logo">⌕</div>
+        <button class="auth-close" type="button" data-close="authModal" aria-label="Close">×</button>
+        <span class="modal-kicker">CAMPUS COMMUNITY PROJECT</span>
+        <h2 id="authTitle">Welcome to CampusFind</h2>
+        <p>Sign in to report items and help reconnect belongings.</p>
+      </div>
+      <div class="auth-body">
+        <div class="auth-mode-switch" role="tablist" aria-label="Account action">
+          <button class="auth-mode active" type="button" data-auth-mode="signin" aria-selected="true">Sign in</button>
+          <button class="auth-mode" type="button" data-auth-mode="signup" aria-selected="false">Create account</button>
+        </div>
+        <div class="auth-method-switch" role="tablist" aria-label="Sign in method">
+          <button class="auth-method active" type="button" data-auth-method="password">Email & password</button>
+          <button class="auth-method" type="button" data-auth-method="otp">Email OTP</button>
+        </div>
+        <form id="passwordAuthForm" class="auth-form">
+          <label class="form-field" id="authNameWrap" hidden><span>Full name</span><input id="authFullName" type="text" maxlength="70" placeholder="Your full name" autocomplete="name"></label>
+          <label class="form-field"><span>Gmail address</span><input id="authEmail" type="email" placeholder="you@gmail.com" autocomplete="email" required></label>
+          <label class="form-field"><span>Password</span><input id="authPassword" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="current-password" required></label>
+          <button class="button button-primary auth-submit" id="passwordAuthSubmit" type="submit">Sign in <span>→</span></button>
+        </form>
+        <div class="signup-pending-note" id="signupPendingNote" role="status" hidden>
+          <p id="signupPendingText">Your email confirmation is still pending.</p>
+          <button class="auth-back" type="button" id="resendSignupConfirmation">Resend confirmation email</button>
+        </div>
+        <form id="otpRequestForm" class="auth-form" hidden>
+          <label class="form-field" id="otpNameWrap" hidden><span>Full name</span><input id="otpFullName" type="text" maxlength="70" placeholder="Your full name" autocomplete="name"></label>
+          <label class="form-field"><span>Gmail address</span><input id="otpEmail" type="email" placeholder="you@gmail.com" autocomplete="email" required></label>
+          <button class="button button-primary auth-submit" id="sendOtpButton" type="submit">Send one-time code <span>→</span></button>
+          <p class="auth-help">We'll email you a six-digit verification code. New users can create an account with the same flow.</p>
+        </form>
+        <form id="otpVerifyForm" class="auth-form" hidden>
+          <p class="otp-sent-note" id="otpSentNote">Enter the six-digit code sent to your email.</p>
+          <label class="form-field"><span>Verification code</span><input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></label>
+          <button class="button button-primary auth-submit" id="verifyOtpButton" type="submit">Verify and continue <span>→</span></button>
+          <div class="otp-actions"><button class="auth-back" type="button" id="backToEmail">← Change email</button><button class="auth-back" type="button" id="resendOtpButton">Resend code</button></div>
+        </form>
+        <div class="auth-divider"><span>or continue with</span></div>
+        <button class="google-auth-button" id="googleAuthButton" type="button"><span class="google-g">G</span> Continue with Google</button>
+        <p class="auth-config-note" id="authConfigNote" hidden>Cloud authentication is not activated yet. Add your Supabase project URL and anon key in <code>supabase-config.js</code>, then complete the setup in the README.</p>
+        <p class="auth-privacy">Use CampusFind responsibly. Do not post passwords, private ID numbers or sensitive personal information in item descriptions. Your email is used for account access and your contact details are stored separately from public listings.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Item details modal -->
+  <div class="modal-layer" id="detailsModal" hidden>
+    <section class="modal-card details-modal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle"><button class="modal-close details-close" data-close="detailsModal" aria-label="Close">×</button><div id="detailsContent"></div></section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
