@@ -1,4 +1,4 @@
-[CampusFind-README.md](https://github.com/user-attachments/files/35575316/CampusFind-README.md)
+
 # CampusFind
 
 **A campus lost-and-found website for reporting misplaced belongings, browsing item listings, and helping return items to their owners.**
